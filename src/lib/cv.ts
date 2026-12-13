@@ -6,8 +6,8 @@ import type { Entry } from "@/lib/biography";
 
 export const resume: Entry[] = [
   {
-    year: "2011-2018",
-    text: "Managed private studio, bought and sold secondary market artworks for collectors and for my own account from my studio in Hell’s Kitchen, NY.",
+    year: "2011-present",
+    text: "Private Studio Manager. Bought and sold secondary market artworks for collectors and for my own account from my studio in Hell’s Kitchen, NY.",
   },
   {
     year: "2007-2011",
@@ -49,7 +49,7 @@ export const resume: Entry[] = [
 
 export const resumeEducation = [
   "St. Joseph’s College, Manorhamilton, Ireland",
-  "B.A. Balinafad College, Ireland",
+  "Ballinafad College, Ireland",
   "Art Students League, New York",
   "National Academy of Design, New York",
 ];

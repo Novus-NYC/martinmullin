@@ -3,8 +3,8 @@ import PageHeader from "@/components/PageHeader";
 import Wall, { type WallItem } from "@/components/Wall";
 import YearList from "@/components/YearList";
 import { catalogs, matisseCatalog, pressLinks, publicity, referenceLetters, resume, resumeEducation } from "@/lib/cv";
+import { biography } from "@/lib/biography";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "CV",
@@ -52,11 +52,6 @@ export default function CvPage() {
       <PageHeader title="CV">
         <p className="mt-4 max-w-prose text-lg text-muted">
           Professional work in the art world, with letters of reference, exhibition catalogs and press coverage.
-        </p>
-        <p className="mt-6">
-          <a href={site.documents.resume} className="underline decoration-hairline underline-offset-4 hover:decoration-accent">
-            Download the r&eacute;sum&eacute; (PDF)
-          </a>
         </p>
       </PageHeader>
 
@@ -152,6 +147,36 @@ export default function CvPage() {
               </li>
             ))}
           </ul>
+        </Section>
+
+        <Section id="group-exhibitions" title="Group exhibitions">
+          <YearList entries={[
+            { year: "2026", text: "Celebrating Irish/Ukrainian Culture, Ukrainian Institute, NY" },
+            { year: "2026", text: "TETHER, Irish Artists in New York, Gallery MC, New York, NY" },
+            { year: "2024", text: "A 52nd Street Story, Gallery MC, New York, NY" },
+            { year: "2021", text: "McCoy Gallery, New York, NY, Drawing Challenge XVI" },
+            { year: "2020", text: "McCoy Gallery, New York, NY, Drawing Challenge IX" },
+            { year: "2019", text: "New York Studio School, Anonymous was a Masterpiece" },
+            ...biography.groupExhibitions.slice(2).map((entry) => {
+              if (entry.text.includes("Boltax")) return { ...entry, year: "2002" };
+              if (entry.text.includes("Rachell Stella")) return { ...entry, text: "Rachel Stella Gallery, Paris" };
+              if (entry.text.includes("Salon des Arts")) return { ...entry, text: "Salon des Arts Graphiques, Paris" };
+              if (entry.text.includes("Vrachopoulous")) return { ...entry, text: entry.text.replace("Vrachopoulous", "Vrachopoulos") };
+              return entry;
+            }),
+          ]} />
+        </Section>
+        <Section id="solo-exhibitions" title="Solo exhibitions">
+          <YearList entries={biography.soloExhibitions} />
+        </Section>
+        <Section id="collections" title="Collections">
+          <ul className="flex flex-col">{biography.collections.map((item) => <li key={item} className="border-t border-hairline py-3">{item}</li>)}</ul>
+        </Section>
+        <Section id="activities" title="Professionally related activities">
+          <YearList entries={biography.activities.map((entry) => entry.text.includes("The National Gallery") ? { ...entry, text: entry.text.replace("The National Gallery", "The National Portrait Gallery") } : entry)} />
+        </Section>
+        <Section id="bibliography" title="Bibliography">
+          <ul className="flex flex-col">{biography.bibliography.map((item) => <li key={item} className="border-t border-hairline py-3">{item}</li>)}</ul>
         </Section>
       </div>
     </>
