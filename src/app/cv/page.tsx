@@ -5,6 +5,7 @@ import YearList from "@/components/YearList";
 import { catalogs, matisseCatalog, pressLinks, publicity, referenceLetters, resume, resumeEducation } from "@/lib/cv";
 import { biography } from "@/lib/biography";
 import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "CV",
@@ -52,6 +53,11 @@ export default function CvPage() {
       <PageHeader title="CV">
         <p className="mt-4 max-w-prose text-lg text-muted">
           Professional work in the art world, with letters of reference, exhibition catalogs and press coverage.
+        </p>
+        <p className="mt-6">
+          <a href={site.documents.resume} className="underline decoration-hairline underline-offset-4 hover:decoration-accent">
+            Download the CV (PDF)
+          </a>
         </p>
       </PageHeader>
 
